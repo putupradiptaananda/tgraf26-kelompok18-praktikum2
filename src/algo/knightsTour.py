@@ -17,7 +17,6 @@ def KnightMoves_nextnext_count(curr_x, curr_y, board, directions):
 
     return count
 
-
 def KnightMoves_next(curr_x, curr_y, board, directions):
     moveList = []
     n = len(board)
@@ -38,9 +37,19 @@ def KnightMoves_next(curr_x, curr_y, board, directions):
 
 
 
-def KTSolver(curr_x, curr_y, step, size, board, directions):
+def KTSolver(curr_x, curr_y, start_x, start_y, step, size, board, directions, is_closed):
     if step == size * size:
-        return True
+        # closed tour
+        if is_closed:
+            for i in range(DIRECTION_AMOUNT):
+                if curr_x + directions[i][0] == start_x and curr_y + directions[i][1] == start_y:
+                    return True
+                
+            return False
+
+        else:
+            return True
+        
 
     moves = KnightMoves_next(curr_x, curr_y, board, directions)
 
@@ -51,7 +60,7 @@ def KTSolver(curr_x, curr_y, step, size, board, directions):
 
         board[next_x][next_y] =  step
 
-        if KTSolver(next_x, next_y, step + 1, size, board, directions):
+        if KTSolver(next_x, next_y, start_x, start_y, step + 1, size, board, directions, is_closed):
             return True
 
         # if branch fail
@@ -62,7 +71,7 @@ def KTSolver(curr_x, curr_y, step, size, board, directions):
 
 
 
-def initKT (start_x, start_y):
+def initKT (start_x, start_y, is_closed=False):
 
     # knight movement
     directions = [
@@ -70,8 +79,10 @@ def initKT (start_x, start_y):
     ]
 
     board = [[-1] * BOARD_SIZE for _ in range(BOARD_SIZE)]
+    board[start_x][start_y] = 0
 
-    if KTSolver(start_x, start_y, 1, BOARD_SIZE, board, directions):
+    if KTSolver(start_x, start_y, start_x, start_y, 1, BOARD_SIZE, board, directions, is_closed):
         return board
+
 
     return []
