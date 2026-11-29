@@ -1,3 +1,6 @@
+input untuk algonya berupa kooridinat awal (x,y) tolong dicek apakah di dalam batas board 8 x 8. Di algonya gaada soalnya.
+<br>
+
 output dari algo berupa matriks yang isinya nomor langkah untuk setiap cell.
 <br>
 Contoh:
